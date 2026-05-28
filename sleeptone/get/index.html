@@ -7,10 +7,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SleepTone · 42 Immersive Soundscapes for Sleep & Focus</title>
+<title>SleepTone: Soundscapes & Sleep · 42 Soundscapes for Sleep & Focus</title>
 <meta name="description" content="A curated sound environment app. 42 atmospheric soundscapes across 6 categories. Mix sounds, set a timer, drift away. Offline. Premium. Calm.">
 
-<meta property="og:title" content="SleepTone · Soundscapes for Sleep & Focus">
+<meta property="og:title" content="SleepTone: Soundscapes & Sleep">
 <meta property="og:description" content="42 immersive sounds. Mix your own. Set a timer. Sleep.">
 <meta property="og:image" content="https://qai-apps.github.io/sleeptone/get/assets/hero-bg.webp">
 <meta property="og:type" content="website">
@@ -25,6 +25,10 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://qai-apps.github.io/sleeptone/get/zh/">
 <link rel="alternate" hreflang="zh-Hant" href="https://qai-apps.github.io/sleeptone/get/zh-TW/">
 <link rel="alternate" hreflang="ko" href="https://qai-apps.github.io/sleeptone/get/ko/">
+<link rel="alternate" hreflang="de" href="https://qai-apps.github.io/sleeptone/get/de/">
+<link rel="alternate" hreflang="es" href="https://qai-apps.github.io/sleeptone/get/es/">
+<link rel="alternate" hreflang="fr" href="https://qai-apps.github.io/sleeptone/get/fr/">
+<link rel="alternate" hreflang="pt" href="https://qai-apps.github.io/sleeptone/get/pt/">
 <link rel="alternate" hreflang="x-default" href="https://qai-apps.github.io/sleeptone/get/">
 
 <link rel="icon" type="image/webp" href="assets/app-icon.webp">
@@ -41,7 +45,7 @@
   var stored;
   try { stored = localStorage.getItem('sleeptone-lang'); } catch (_) {}
   if (stored === 'en') return;
-  if (stored === 'ja' || stored === 'zh' || stored === 'zh-TW' || stored === 'ko') {
+  if (stored === 'ja' || stored === 'zh' || stored === 'zh-TW' || stored === 'ko' || stored === 'de' || stored === 'es' || stored === 'fr' || stored === 'pt') {
     location.replace('/sleeptone/get/' + stored + '/');
     return;
   }
@@ -59,6 +63,18 @@
     }
     if (l.indexOf('ko') === 0) {
       location.replace('/sleeptone/get/ko/'); return;
+    }
+    if (l.indexOf('de') === 0) {
+      location.replace('/sleeptone/get/de/'); return;
+    }
+    if (l.indexOf('es') === 0) {
+      location.replace('/sleeptone/get/es/'); return;
+    }
+    if (l.indexOf('fr') === 0) {
+      location.replace('/sleeptone/get/fr/'); return;
+    }
+    if (l.indexOf('pt') === 0) {
+      location.replace('/sleeptone/get/pt/'); return;
     }
     if (l.indexOf('en') === 0) return;
   }
@@ -80,6 +96,7 @@
   --accent-hi:  oklch(0.80 0.14  285);
   --accent-lo:  oklch(0.54 0.17  285);
   --cool:       oklch(0.78 0.11  260);
+  --yt:         oklch(0.60 0.20  27);
 
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -350,6 +367,23 @@ body {
   transform: translateY(-1px);
 }
 
+/* Tertiary "watch" action — ghost weight so app installs stay primary.
+   The YouTube glyph carries the one rare warm accent on an all-cool page. */
+.btn-watch {
+  background: transparent;
+  color: var(--text-dim);
+  border-color: var(--border);
+}
+
+.btn-watch:hover {
+  color: var(--text);
+  border-color: oklch(0.60 0.20 27 / 0.7);
+  background: oklch(0.22 0.02 285 / 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-watch .btn-icon-fill { fill: var(--yt); }
+
 .btn-icon-fill {
   width: 18px;
   height: 18px;
@@ -509,6 +543,10 @@ body {
         <option value="zh">简体中文</option>
         <option value="zh-TW">繁體中文</option>
         <option value="ko">한국어</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="pt">Português</option>
       </select>
       <a href="https://qai-apps.github.io/sleeptone/privacy.html">Privacy</a>
       <a class="nav-secondary" href="https://qai-apps.github.io/sleeptone/terms.html">Terms</a>
@@ -543,6 +581,14 @@ body {
         </svg>
         Get it on Google Play
       </a>
+
+      <a class="btn btn-watch"
+         href="https://www.youtube.com/channel/UCdNmzzsxCJOWw08gfmA83NA">
+        <svg class="btn-icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+        </svg>
+        Watch on YouTube
+      </a>
     </div>
 
     <p class="cta-note">No account. No bloat. Free with in-app purchase.</p>
@@ -567,7 +613,7 @@ body {
 
 <script>
 (function() {
-  var langPaths = {"en":"/sleeptone/get/","ja":"/sleeptone/get/ja/","zh":"/sleeptone/get/zh/","zh-TW":"/sleeptone/get/zh-TW/","ko":"/sleeptone/get/ko/"};
+  var langPaths = {"en":"/sleeptone/get/","ja":"/sleeptone/get/ja/","zh":"/sleeptone/get/zh/","zh-TW":"/sleeptone/get/zh-TW/","ko":"/sleeptone/get/ko/","de":"/sleeptone/get/de/","es":"/sleeptone/get/es/","fr":"/sleeptone/get/fr/","pt":"/sleeptone/get/pt/"};
   var sel = document.querySelector('.lang-switch');
   if (!sel) return;
   sel.addEventListener('change', function(e) {

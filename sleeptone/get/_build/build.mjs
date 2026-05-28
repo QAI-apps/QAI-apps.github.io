@@ -31,6 +31,10 @@ const LANG_CONFIG = {
   zh:      { hreflang: 'zh-Hans', og: 'zh_CN' },
   'zh-TW': { hreflang: 'zh-Hant', og: 'zh_TW' },
   ko:      { hreflang: 'ko',      og: 'ko_KR' },
+  de:      { hreflang: 'de',      og: 'de_DE' },
+  es:      { hreflang: 'es',      og: 'es_ES' },
+  fr:      { hreflang: 'fr',      og: 'fr_FR' },
+  pt:      { hreflang: 'pt',      og: 'pt_BR' },
 };
 
 function pathFor(lang) {
@@ -64,7 +68,7 @@ const REDIRECT_SCRIPT = `<script>
   var stored;
   try { stored = localStorage.getItem('sleeptone-lang'); } catch (_) {}
   if (stored === '${defaultLang}') return;
-  if (stored === 'ja' || stored === 'zh' || stored === 'zh-TW' || stored === 'ko') {
+  if (stored === 'ja' || stored === 'zh' || stored === 'zh-TW' || stored === 'ko' || stored === 'de' || stored === 'es' || stored === 'fr' || stored === 'pt') {
     location.replace('${basePath}/' + stored + '/');
     return;
   }
@@ -82,6 +86,18 @@ const REDIRECT_SCRIPT = `<script>
     }
     if (l.indexOf('ko') === 0) {
       location.replace('${basePath}/ko/'); return;
+    }
+    if (l.indexOf('de') === 0) {
+      location.replace('${basePath}/de/'); return;
+    }
+    if (l.indexOf('es') === 0) {
+      location.replace('${basePath}/es/'); return;
+    }
+    if (l.indexOf('fr') === 0) {
+      location.replace('${basePath}/fr/'); return;
+    }
+    if (l.indexOf('pt') === 0) {
+      location.replace('${basePath}/pt/'); return;
     }
     if (l.indexOf('en') === 0) return;
   }

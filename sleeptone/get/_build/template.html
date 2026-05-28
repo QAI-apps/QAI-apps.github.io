@@ -46,6 +46,7 @@
   --accent-hi:  oklch(0.80 0.14  285);
   --accent-lo:  oklch(0.54 0.17  285);
   --cool:       oklch(0.78 0.11  260);
+  --yt:         oklch(0.60 0.20  27);
 
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -316,6 +317,23 @@ body {
   transform: translateY(-1px);
 }
 
+/* Tertiary "watch" action — ghost weight so app installs stay primary.
+   The YouTube glyph carries the one rare warm accent on an all-cool page. */
+.btn-watch {
+  background: transparent;
+  color: var(--text-dim);
+  border-color: var(--border);
+}
+
+.btn-watch:hover {
+  color: var(--text);
+  border-color: oklch(0.60 0.20 27 / 0.7);
+  background: oklch(0.22 0.02 285 / 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-watch .btn-icon-fill { fill: var(--yt); }
+
 .btn-icon-fill {
   width: 18px;
   height: 18px;
@@ -475,6 +493,10 @@ body {
         <option value="zh"{{zh_selected}}>简体中文</option>
         <option value="zh-TW"{{zh_TW_selected}}>繁體中文</option>
         <option value="ko"{{ko_selected}}>한국어</option>
+        <option value="de"{{de_selected}}>Deutsch</option>
+        <option value="es"{{es_selected}}>Español</option>
+        <option value="fr"{{fr_selected}}>Français</option>
+        <option value="pt"{{pt_selected}}>Português</option>
       </select>
       <a href="https://qai-apps.github.io/sleeptone/privacy.html">{{nav_privacy}}</a>
       <a class="nav-secondary" href="https://qai-apps.github.io/sleeptone/terms.html">{{nav_terms}}</a>
@@ -508,6 +530,14 @@ body {
           <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.63.63 0 00-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67a.63.63 0 00-.87-.2c-.28.18-.38.54-.22.83L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/>
         </svg>
         {{cta_android}}
+      </a>
+
+      <a class="btn btn-watch"
+         href="https://www.youtube.com/channel/UCdNmzzsxCJOWw08gfmA83NA">
+        <svg class="btn-icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+        </svg>
+        {{cta_youtube}}
       </a>
     </div>
 
